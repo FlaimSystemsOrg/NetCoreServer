@@ -457,7 +457,7 @@ namespace NetCoreServer
             try
             {
                 // Sent datagram to the server
-                long sent = Socket.SendTo(buffer, SocketFlags.None, endpoint);
+                long sent = Socket.SendTo(buffer.ToArray(), SocketFlags.None, endpoint);
                 if (sent > 0)
                 {
                     // Update statistic

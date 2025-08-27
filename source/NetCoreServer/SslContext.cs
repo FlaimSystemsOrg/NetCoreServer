@@ -12,7 +12,11 @@ namespace NetCoreServer
         /// <summary>
         /// Initialize SSL context with default protocols
         /// </summary>
+#if NETSTANDARD2_1
+        public SslContext() : this(SslProtocols.Tls12) {}
+#else
         public SslContext() : this(SslProtocols.Tls13) {}
+#endif
         /// <summary>
         /// Initialize SSL context with given protocols
         /// </summary>
